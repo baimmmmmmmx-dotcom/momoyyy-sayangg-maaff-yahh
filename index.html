@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Momoyy Cantik (Nadifa) • Dari Baimm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        script: ['"Caveat"', 'cursive'],
+                        sans: ['"Nunito"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#F5EFE6',
+                        warmBeige: '#EAE0D2',
+                        roseSoft: '#E298A8',
+                        roseDeep: '#B55B70',
+                        sage: '#4F6E57',
+                        cocoa: '#5C3A2E',
+                        charcoal: '#4A423C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #F4EDE2;
+            color: #4A423C;
+            font-family: 'Nunito', sans-serif;
+            user-select: none;
+        }
+
+        /* Background hangat ala video referensi: krem pucat -> awan pastel lembut */
+        .bg-warm-dream {
+            background:
+                radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 82% 24%, rgba(242, 212, 220, 0.55) 0%, transparent 48%),
+                radial-gradient(circle at 22% 82%, rgba(212, 232, 240, 0.52) 0%, transparent 50%),
+                radial-gradient(circle at 78% 80%, rgba(247, 232, 200, 0.55) 0%, transparent 45%),
+                linear-gradient(160deg, #F6EFE5 0%, #EFE5D8 50%, #F4ECE1 100%);
+        }
+
+        /* Background khusus Stage 2 (Lockscreen): meniru persis tone cat air langit & awan pada video */
+        .bg-lock-watercolor {
+            background:
+                radial-gradient(circle at 15% 22%, rgba(196, 228, 240, 0.65) 0%, transparent 42%),
+                radial-gradient(circle at 86% 20%, rgba(250, 214, 222, 0.62) 0%, transparent 44%),
+                radial-gradient(circle at 20% 78%, rgba(250, 228, 204, 0.55) 0%, transparent 42%),
+                radial-gradient(circle at 82% 76%, rgba(210, 236, 224, 0.58) 0%, transparent 42%),
+                linear-gradient(170deg, #F7F2EA 0%, #EFE8DF 48%, #F6EFE6 100%);
+        }
+
+        /* Ambient vignette cahaya lembut seperti pada video */
+        .ambient-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.45) 0%, rgba(240,230,215,0.12) 60%, rgba(180,160,140,0.18) 100%);
+            z-index: 1;
+        }
+
+        /* Canvas partikel & bunga interaktif */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Tirai Transisi Antar Slide (Curtain Effect) */
+        .curtain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            pointer-events: none;
+            display: flex;
+        }
+        .curtain-panel {
+            width: 50%;
+            height: 100%;
+            background:
+                linear-gradient(90deg, rgba(255,255,255,0.15) 0%, rgba(215,195,180,0.22) 20%, rgba(255,255,255,0.25) 45%, rgba(205,185,170,0.2) 70%, rgba(255,255,255,0.18) 100%),
+                linear-gradient(180deg, #F7EFE7 0%, #EFE2D6 50%, #EBD9CA 100%);
+            box-shadow: 0 0 40px rgba(92, 58, 46, 0.16);
+            transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+        }
+        .curtain-left {
+            transform: translateX(-102%);
+            border-right: 1px solid rgba(181, 91, 112, 0.25);
+        }
+        .curtain-right {
+            transform: translateX(102%);
+            border-left: 1px solid rgba(181, 91, 112, 0.25);
+        }
+        .curtain-overlay.closed .curtain-left,
+        .curtain-overlay.closed .curtain-right {
+            transform: translateX(0%);
+            pointer-events: all;
+        }
+
+        /* Layar Stage */
+        .stage {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: scale(0.97);
+        }
+        .stage.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        /* Kartu Kaca / Kertas Lembut */
+        .paper-card {
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(250, 244, 236, 0.94) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            box-shadow:
+                0 22px 48px -14px rgba(110, 82, 66, 0.22),
+                0 8px 18px -8px rgba(181, 91, 112, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        /* Tombol Keypad Lockscreen seperti pada video referensi */
+        .keypad-btn {
+            background: linear-gradient(180deg, rgba(255, 252, 247, 0.88) 0%, rgba(238, 229, 216, 0.85) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 6px 14px -4px rgba(105, 85, 70, 0.18),
+                inset 0 1px 2px rgba(255, 255, 255, 0.95);
+            color: #5A5048;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            border-radius: 14px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+            cursor: pointer;
+        }
+        .keypad-btn:active {
+            transform: scale(0.93);
+            background: rgba(232, 220, 206, 0.95);
+            box-shadow: 0 2px 6px rgba(105, 85, 70, 0.18);
+        }
+
+        /* Titik PIN indikator */
+        .pin-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 999px;
+            border: 1.5px solid #8A7E74;
+            background: transparent;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .pin-dot.filled {
+            background: #4F6E57;
+            border-color: #4F6E57;
+            transform: scale(1.18);
+            box-shadow: 0 0 8px rgba(79, 110, 87, 0.45);
+        }
+        .pin-dot.error {
+            background: #D0586E;
+            border-color: #D0586E;
+        }
+
+        /* Animasi getar saat PIN salah */
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-9px); }
+            40% { transform: translateX(9px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .shake {
+            animation: shakeX 0.45s ease;
+        }
+
+        /* Animasi Amplop & Surat Terbuka / Menghilang ke Bawah */
+        .envelope-container {
+            position: relative;
+            width: 300px;
+            height: 205px;
+            cursor: pointer;
+            filter: drop-shadow(0 20px 30px rgba(92, 68, 52, 0.22));
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+        }
+        .envelope-container.float-idle {
+            animation: floatSlow 3.8s ease-in-out infinite;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .envelope-flap {
+            transform-origin: top center;
+            transition: transform 0.9s cubic-bezier(0.34, 1.3, 0.64, 1);
+        }
+        .envelope-container.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+        .envelope-letter {
+            transition: transform 0.95s 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s 0.2s ease;
+            transform: translateY(0px) scale(0.92);
+            opacity: 0;
+        }
+        .envelope-container.open .envelope-letter {
+            transform: translateY(-102px) scale(1);
+            opacity: 1;
+        }
+        .slide-down-out {
+            transform: translateY(115vh) rotate(5deg) !important;
+            opacity: 0 !important;
+            transition: transform 0.95s cubic-bezier(0.55, 0, 0.85, 0.35), opacity 0.75s ease !important;
+        }
+
+        /* Animasi Stempel Lilin */
+        .wax-seal-btn {
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+            filter: drop-shadow(0 6px 12px rgba(145, 58, 76, 0.45));
+        }
+        .wax-seal-btn:active {
+            transform: scale(0.86);
+        }
+
+        /* Animasi Shackle Gembok Terbuka */
+        #lock-shackle {
+            transform-origin: 54px 66px;
+            transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        #lock-key {
+            transform-origin: 120px 85px;
+            transition: transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* Efek Sentuh Hadiah Loop 5 */
+        .gift-item {
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(248,241,232,0.82) 100%);
+            border: 1.5px solid rgba(255,255,255,0.95);
+            box-shadow:
+                0 16px 32px -10px rgba(100, 74, 58, 0.2),
+                inset 0 2px 6px rgba(255,255,255,0.95);
+            transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+            cursor: pointer;
+        }
+        .gift-item:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 22px 38px -10px rgba(181, 91, 112, 0.28);
+        }
+        .gift-item.popped {
+            animation: giftBounce 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        @keyframes giftBounce {
+            0% { transform: scale(1); }
+            35% { transform: scale(1.16) rotate(-4deg); }
+            70% { transform: scale(0.96) rotate(3deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        /* Tombol Romantis Lembut */
+        .btn-soft-rose {
+            background: linear-gradient(135deg, #D98599 0%, #B85B72 100%);
+            color: #FFFDFB;
+            box-shadow:
+                0 10px 24px -6px rgba(184, 91, 114, 0.45),
+                inset 0 1px 2px rgba(255,255,255,0.45);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+        }
+        .btn-soft-rose:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+        .btn-soft-rose:active {
+            transform: translateY(1px) scale(0.97);
+        }
+        .btn-cream-outline {
+            background: rgba(255, 253, 249, 0.92);
+            color: #6B564C;
+            border: 1.5px solid #DCC5B8;
+            box-shadow: 0 8px 18px -6px rgba(100, 74, 58, 0.16);
+        }
+
+        /* Floating Tooltip Hadiah */
+        .gift-toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 80;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .gift-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0px);
+        }
+
+        /* Kunci Muncul di Akhir Stage 1 */
+        @keyframes keyAppear {
+            0% { transform: scale(0.2) translateY(30px) rotate(-25deg); opacity: 0; }
+            65% { transform: scale(1.12) translateY(-6px) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+        }
+        .key-pop {
+            animation: keyAppear 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-warm-dream">
+
+    <!-- Cahaya Ambien & Vignette -->
+    <div class="ambient-glow"></div>
+
+    <!-- Canvas Partikel Bunga, Kelopak Realistis, Konfeti & Bunga Sentuh -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Tirai Transisi Antar Slide/Loop -->
+    <div id="curtain" class="curtain-overlay">
+        <div class="curtain-panel curtain-left"></div>
+        <div class="curtain-panel curtain-right"></div>
+    </div>
+
+    <!-- Tombol Musik Manis (Floating di Pojok Kanan Atas) -->
+    <button id="music-toggle" class="fixed top-4 right-4 z-50 flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white/95 shadow-md text-xs font-bold text-roseDeep hover:bg-white transition cursor-pointer">
+        <span id="music-icon">🔇</span>
+        <span id="music-text">Lagu Manis</span>
+    </button>
+
+    <!-- Floating Indicator Halaman -->
+    <div class="fixed top-4 left-4 z-50 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white/90 shadow-sm text-[11px] font-bold text-cocoa/80">
+        <span>🌸</span>
+        <span id="stage-badge">Untuk Momoy Nadifa</span>
+    </div>
+
+    <!-- ==========================================================
+         STAGE 1: SURAT PERTAMA ("pengirim:Baimm", "untuk:momoyy cantik")
+         ========================================================== -->
+    <section id="stage-1" class="stage active">
+        <div id="s1-wrapper" class="flex flex-col items-center justify-center w-full max-w-sm">
+            <div class="text-center mb-8">
+                <p class="font-script text-3xl text-roseDeep leading-none">Untuk Momoyy Cantik</p>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-cocoa/60 font-bold mt-1">Ada surat kecil dari Baimm 💌</p>
+            </div>
+
+            <!-- Amplop Surat Interaktif -->
+            <div id="envelope-1" class="envelope-container float-idle">
+                <!-- Badan Belakang Amplop -->
+                <svg viewBox="0 0 300 205" class="absolute inset-0 w-full h-full overflow-visible">
+                    <defs>
+                        <linearGradient id="envBody1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FFFDF9"/>
+                            <stop offset="100%" stop-color="#EFE6DA"/>
+                        </linearGradient>
+                        <linearGradient id="envFlap1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#E9DDD0"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="4" y="6" width="292" height="193" rx="14" fill="#E8DCCA" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>
+
+                <!-- Isi Kertas Surat yang Keluar -->
+                <div id="s1-letter" class="envelope-letter absolute left-4 right-4 top-6 bottom-6 paper-card rounded-xl p-4 flex flex-col justify-between text-center z-10 border border-roseSoft/40">
+                    <div class="text-[11px] text-cocoa/70 font-semibold leading-tight border-b border-warmBeige pb-2">
+                        <p>pengirim: <span class="text-roseDeep font-bold">Baimm</span></p>
+                        <p>untuk: <span class="text-roseDeep font-bold">momoyy cantik</span></p>
+                    </div>
+                    <p class="font-script text-[22px] leading-snug text-cocoa my-2">
+                        "baimm yahhh momoyy udaaa buatt kamuuu badmood, im sorryy🩷"
+                    </p>
+                    <p class="text-[10px] tracking-widest uppercase text-roseDeep/80 font-bold animate-pulse">
+                        Geser bawah / sentuh di mana saja ✨
+                    </p>
+                </div>
+
+                <!-- Lipatan Depan Amplop -->
+                <svg viewBox="0 0 300 205" class="absolute inset-0 w-full h-full z-20 pointer-events-none">
+                    <polygon points="4,6 150,115 4,199" fill="#F5ECE1"/>
+                    <polygon points="296,6 150,115 296,199" fill="#EFE4D7"/>
+                    <polygon points="4,199 150,104 296,199" fill="url(#envBody1)"/>
+                    <!-- Label Pengirim & Penerima di Depan Amplop -->
+                    <text x="150" y="158" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="14" font-style="italic" fill="#6E5A4F">pengirim: Baimm</text>
+                    <text x="150" y="177" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="15" font-weight="700" fill="#B55B70">untuk: momoyy cantik</text>
+                </svg>
+
+                <!-- Tutup Atas Amplop -->
+                <svg viewBox="0 0 300 120" class="envelope-flap absolute top-0 left-0 w-full h-[120px] z-30 pointer-events-none">
+                    <polygon points="4,6 150,108 296,6" fill="url(#envFlap1)" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/>
+                    <!-- Ornamen Bunga Kecil & Segel -->
+                    <circle cx="150" cy="82" r="14" fill="#D48496" stroke="#B55B70" stroke-width="1.5"/>
+                    <path d="M150 87 C146 83 142 80 142 77 C142 74 145 73 147 75 C149 76 150 78 150 78 C150 78 151 76 153 75 C155 73 158 74 158 77 C158 80 154 83 150 87 Z" fill="#FFFDF9"/>
+                </svg>
+            </div>
+
+            <p id="s1-hint" class="mt-9 text-sm font-semibold text-roseDeep/85 italic font-serif animate-pulse">
+                Sentuh surat untuk membukanya...
+            </p>
+        </div>
+
+        <!-- Kunci Muncul Setelah Surat Menghilang -->
+        <div id="s1-key-reveal" class="hidden flex-col items-center text-center">
+            <div class="key-pop w-36 h-36 flex items-center justify-center">
+                <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-xl">
+                    <defs>
+                        <linearGradient id="silverKeyGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="45%" stop-color="#CFD6DC"/>
+                            <stop offset="100%" stop-color="#9EA7AE"/>
+                        </linearGradient>
+                    </defs>
+                    <g transform="rotate(-35 70 70)">
+                        <circle cx="42" cy="70" r="22" fill="none" stroke="url(#silverKeyGrad)" stroke-width="9"/>
+                        <circle cx="42" cy="70" r="8" fill="#E298A8" opacity="0.65"/>
+                        <rect x="62" y="65" width="54" height="10" rx="5" fill="url(#silverKeyGrad)"/>
+                        <rect x="96" y="74" width="7" height="14" rx="2" fill="url(#silverKeyGrad)"/>
+                        <rect x="108" y="74" width="7" height="10" rx="2" fill="url(#silverKeyGrad)"/>
+                    </g>
+                </svg>
+            </div>
+            <p class="font-script text-2xl text-cocoa mt-2">Ada kunci rahasia nih...</p>
+            <p class="text-xs text-cocoa/60 font-semibold mt-1">Membuka gembok rahasia...</p>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         STAGE 2: GEMBOK & PIN 026327 (Meniru Style & Tone Video Referensi)
+         ========================================================== -->
+    <section id="stage-2" class="stage bg-lock-watercolor">
+        <!-- Hiasan Awan & Bulan Sabit Cat Air Persis Seperti Video -->
+        <svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" class="fixed inset-0 w-full h-full pointer-events-none opacity-75 z-0">
+            <defs>
+                <filter id="wcBlur">
+                    <feGaussianBlur stdDeviation="2.5"/>
+                </filter>
+            </defs>
+            <!-- Bulan Sabit Kiri -->
+            <path d="M88 188 A34 34 0 1 0 120 232 A26 26 0 1 1 88 188 Z" fill="#FFFFFF" opacity="0.88" filter="url(#wcBlur)"/>
+            <!-- Hati Awan Kanan -->
+            <path d="M332 238 C320 226 306 218 306 206 C306 196 314 190 322 194 C328 197 332 203 332 203 C332 203 336 197 342 194 C350 190 358 196 358 206 C358 218 344 226 332 238 Z" fill="#FFFFFF" opacity="0.82" filter="url(#wcBlur)"/>
+            <!-- Awan Cat Air Lembut -->
+            <ellipse cx="62" cy="128" rx="68" ry="28" fill="#FFFFFF" opacity="0.72" filter="url(#wcBlur)"/>
+            <ellipse cx="348" cy="120" rx="74" ry="30" fill="#FFFFFF" opacity="0.7" filter="url(#wcBlur)"/>
+            <ellipse cx="32" cy="495" rx="60" ry="26" fill="#FFFFFF" opacity="0.65" filter="url(#wcBlur)"/>
+        </svg>
+
+        <div class="relative z-10 w-full max-w-[330px] flex flex-col items-center">
+            <!-- Ilustrasi Gembok Hati Silver & Kunci Cat Air -->
+            <div class="w-40 h-36 flex items-center justify-center mb-1">
+                <svg id="padlock-svg" viewBox="0 0 160 150" class="w-full h-full drop-shadow-lg overflow-visible">
+                    <defs>
+                        <linearGradient id="metalLock" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#F7F9FB"/>
+                            <stop offset="40%" stop-color="#CBD3D9"/>
+                            <stop offset="78%" stop-color="#9CA6AE"/>
+                            <stop offset="100%" stop-color="#D7DFE5"/>
+                        </linearGradient>
+                        <linearGradient id="shackleGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#EAEFF3"/>
+                            <stop offset="50%" stop-color="#AAB3BA"/>
+                            <stop offset="100%" stop-color="#DDE4E8"/>
+                        </linearGradient>
+                    </defs>
+
+                    <!-- Gagang Gembok (Shackle) yang akan terbuka -->
+                    <path id="lock-shackle" d="M54 68 V45 A26 26 0 0 1 106 45 V68" fill="none" stroke="url(#shackleGrad)" stroke-width="11" stroke-linecap="round"/>
+
+                    <!-- Badan Gembok Hati -->
+                    <path d="M80 132 C50 112 34 94 34 72 C34 55 47 45 62 49 C72 52 80 62 80 62 C80 62 88 52 98 49 C113 45 126 55 126 72 C126 94 110 112 80 132 Z" fill="url(#metalLock)" stroke="#FFFFFF" stroke-width="2"/>
+
+                    <!-- Lubang Kunci -->
+                    <circle cx="80" cy="84" r="7" fill="#5D646B"/>
+                    <path d="M77 88 L83 88 L85 103 L75 103 Z" fill="#5D646B"/>
+
+                    <!-- Kunci Kecil di Kanan -->
+                    <g id="lock-key">
+                        <g transform="translate(106, 80) rotate(-32)">
+                            <circle cx="28" cy="0" r="11" fill="none" stroke="url(#metalLock)" stroke-width="4.5"/>
+                            <rect x="-12" y="-3" width="29" height="6" rx="3" fill="url(#metalLock)"/>
+                            <rect x="-10" y="3" width="4" height="6" rx="1" fill="url(#metalLock)"/>
+                            <rect x="-3" y="3" width="4" height="4.5" rx="1" fill="url(#metalLock)"/>
+                        </g>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Teks Pengirim & Penerima Persis Gaya Video -->
+            <p class="font-script text-[24px] text-cocoa leading-tight">From: Baimm</p>
+            <p class="font-script text-[26px] text-cocoa leading-tight -mt-1">For Momoyy</p>
+            <p id="lock-status" class="font-serif italic text-sm text-cocoa/75 mt-1 mb-2.5 h-5 transition-all">
+                a little secret...
+            </p>
+
+            <!-- 6 Titik PIN (026327) -->
+            <div id="pin-dots" class="flex items-center justify-center gap-2.5 mb-2">
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+                <span class="pin-dot"></span>
+            </div>
+
+            <!-- Clue jika salah / Ucapan selamat jika benar -->
+            <p id="lock-clue" class="text-xs font-bold text-roseDeep text-center min-h-[2.2rem] flex items-center justify-center px-3 mb-2 leading-snug"></p>
+
+            <!-- Keypad Angka 3x4 Transparan Pastel Persis Seperti Video -->
+            <div class="grid grid-cols-3 gap-2.5 w-full">
+                <button class="keypad-btn h-13 py-2.5" data-num="1">1</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="2">2</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="3">3</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="4">4</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="5">5</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="6">6</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="7">7</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="8">8</button>
+                <button class="keypad-btn h-13 py-2.5" data-num="9">9</button>
+                <div class="h-13"></div>
+                <button class="keypad-btn h-13 py-2.5" data-num="0">0</button>
+                <button id="keypad-del" class="keypad-btn h-13 py-2.5 flex items-center justify-center text-base" title="Hapus">⌫</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         STAGE 3: BUNGA BERTEBARAN & SURAT BERSTEMPEL LILIN (TAP-TAP)
+         ========================================================== -->
+    <section id="stage-3" class="stage bg-warm-dream">
+        <div id="s3-wrapper" class="flex flex-col items-center justify-center w-full max-w-sm">
+            <div class="text-center mb-6">
+                <p class="font-script text-3xl text-roseDeep leading-none">Bunga & Surat Spesial</p>
+                <p class="text-[11px] uppercase tracking-[0.18em] text-cocoa/60 font-bold mt-1">Sentuh background untuk menumbuhkan bunga 🌸</p>
+            </div>
+
+            <!-- Amplop Surat dengan Stempel Lilin Kuat -->
+            <div id="envelope-3" class="envelope-container float-idle">
+                <svg viewBox="0 0 300 205" class="absolute inset-0 w-full h-full overflow-visible">
+                    <rect x="4" y="6" width="292" height="193" rx="14" fill="#E8DCCA" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>
+
+                <!-- Isi Surat Panjang -->
+                <div id="s3-letter" class="envelope-letter absolute left-2.5 right-2.5 -top-8 bottom-4 paper-card rounded-2xl p-4 flex flex-col justify-between text-center z-10 border border-roseSoft/50">
+                    <div class="text-base leading-none">💐🩷💐</div>
+                    <p class="font-script text-[18.5px] leading-[1.38] text-cocoa my-1 overflow-y-auto max-h-[150px] pr-1">
+                        "momoyyyy sayanggggg maafinn akuuu yaakkkk cantikkk💐🩷, udaaa buattt kamuuuu badmood maaff yakkk sayangggg🩷💐, utututu, udaa yakkk marahh nyaaa 💐, akuiu sayanggg kamuu, mwahh💕"
+                    </p>
+                    <p class="text-[10px] tracking-widest uppercase text-roseDeep font-bold animate-pulse mt-1">
+                        Sentuh surat / layar untuk lanjut ✨
+                    </p>
+                </div>
+
+                <!-- Lipatan Depan Amplop + Ornamen Botani Halus -->
+                <svg viewBox="0 0 300 205" class="absolute inset-0 w-full h-full z-20 pointer-events-none">
+                    <polygon points="4,6 150,115 4,199" fill="#F5ECE1"/>
+                    <polygon points="296,6 150,115 296,199" fill="#EFE4D7"/>
+                    <polygon points="4,199 150,104 296,199" fill="url(#envBody1)"/>
+                </svg>
+
+                <!-- Tutup Amplop -->
+                <svg viewBox="0 0 300 120" class="envelope-flap absolute top-0 left-0 w-full h-[120px] z-30 pointer-events-none">
+                    <polygon points="4,6 150,108 296,6" fill="url(#envFlap1)" stroke="rgba(255,255,255,0.9)" stroke-width="1.5"/>
+                    <!-- Ilustrasi Tangkai Bunga Cat Air Halus di Atas Tutup Amplop -->
+                    <g opacity="0.88">
+                        <path d="M150 76 Q135 52 120 42" stroke="#5A7A5E" stroke-width="1.8" fill="none"/>
+                        <path d="M150 76 Q165 50 182 40" stroke="#5A7A5E" stroke-width="1.8" fill="none"/>
+                        <circle cx="120" cy="40" r="6" fill="#E698AA"/>
+                        <circle cx="136" cy="36" r="5" fill="#F2BAC6"/>
+                        <circle cx="182" cy="38" r="6" fill="#E698AA"/>
+                        <circle cx="164" cy="34" r="4.5" fill="#F5E1B5"/>
+                        <circle cx="150" cy="32" r="7" fill="#FFFDF8"/>
+                    </g>
+                </svg>
+
+                <!-- Stempel Lilin Interaktif yang Harus Di-tap-tap -->
+                <button id="wax-seal-btn" class="wax-seal-btn absolute left-1/2 top-[76px] -translate-x-1/2 z-40 w-16 h-16 rounded-full cursor-pointer flex items-center justify-center border-none bg-transparent" title="Tap-tap stempel lilin ini!">
+                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                        <defs>
+                            <radialGradient id="waxGrad" cx="38%" cy="32%" r="65%">
+                                <stop offset="0%" stop-color="#E58B9E"/>
+                                <stop offset="55%" stop-color="#B9586E"/>
+                                <stop offset="100%" stop-color="#87384A"/>
+                            </radialGradient>
+                        </defs>
+                        <path d="M40 8 C52 7 64 13 69 24 C75 36 73 51 64 62 C55 72 41 75 28 71 C15 67 6 54 7 40 C8 25 18 11 40 8 Z" fill="url(#waxGrad)"/>
+                        <circle cx="40" cy="40" r="21" fill="none" stroke="#803244" stroke-width="2" opacity="0.6"/>
+                        <path d="M40 49 C33 43 27 38 27 32 C27 27 31 24 35 26 C38 27 40 31 40 31 C40 31 42 27 45 26 C49 24 53 27 53 32 C53 38 47 43 40 49 Z" fill="#F2CDD5" opacity="0.9"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Bar Progres Stempel Lilin (Agak Sulit) -->
+            <div id="wax-progress-box" class="w-64 mt-9 text-center">
+                <p id="wax-label" class="text-xs font-bold text-roseDeep mb-1.5">
+                    Tap-tap stempel lilinnya buat buka! 💪 (0%)
+                </p>
+                <div class="w-full h-3.5 bg-white/80 rounded-full overflow-hidden border border-roseSoft/45 shadow-inner">
+                    <div id="wax-bar" class="h-full bg-gradient-to-r from-roseSoft via-roseDeep to-sage rounded-full transition-all duration-100" style="width: 0%;"></div>
+                </div>
+                <p class="text-[10px] text-cocoa/55 mt-1 font-semibold">Perekatnya kuat banget, tap yang cepet ya Momoy!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         STAGE 4: PERTANYAAN ("momoyyy jadii akuu dimaafinn gaa😭")
+         ========================================================== -->
+    <section id="stage-4" class="stage bg-warm-dream">
+        <div class="paper-card rounded-[2rem] p-7 sm:p-8 w-full max-w-sm text-center relative">
+            <div id="s4-question-view">
+                <div class="text-4xl mb-2 animate-bounce">🥺🌸</div>
+                <h2 class="font-script text-[32px] leading-snug text-cocoa mb-2">
+                    "momoyyy jadii akuu dimaafinn gaa😭"
+                </h2>
+                <p id="s4-plea" class="text-xs font-bold text-roseDeep/85 min-h-[2rem] mb-5 flex items-center justify-center">
+                    Pilih jawabanmu di bawah ya cantik...
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 min-h-[76px]">
+                    <button id="btn-iyeeeee" class="btn-soft-rose px-7 py-3.5 rounded-full font-extrabold text-base cursor-pointer z-20">
+                        iyeeeee
+                    </button>
+                    <button id="btn-nggaa" class="btn-cream-outline px-6 py-3.5 rounded-full font-bold text-sm cursor-pointer z-30">
+                        ngggaaaa ahh
+                    </button>
+                </div>
+            </div>
+
+            <!-- View Setelah Klik "iyeeeee" -->
+            <div id="s4-happy-view" class="hidden flex-col items-center">
+                <div class="text-5xl mb-2 animate-bounce">🎉💐🎂</div>
+                <h2 class="font-script text-[34px] leading-tight text-roseDeep mb-2">
+                    "makasii yakk sayangggg💕💐"
+                </h2>
+                <p class="text-xs text-cocoa/75 font-semibold mb-6">
+                    Yeayyy!! Ada kejutan hadiah manis buat Momoy...
+                </p>
+                <button id="btn-to-gifts" class="btn-soft-rose px-7 py-3 rounded-full font-extrabold text-sm cursor-pointer inline-flex items-center gap-2">
+                    <span>Ambil Hadiah Kamu</span>
+                    <span>🎁✨</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================
+         STAGE 5: HADIAH (Beruang Cokelat, SilverQueen, Matcha Latte, Potabee)
+         ========================================================== -->
+    <section id="stage-5" class="stage bg-warm-dream overflow-y-auto">
+        <div class="w-full max-w-md flex flex-col items-center py-6">
+            <p class="text-[11px] uppercase tracking-[0.2em] font-extrabold text-roseDeep mb-1">
+                Kejutan Terakhir Dari Baimm
+            </p>
+            <h2 class="font-script text-[34px] sm:text-[38px] text-cocoa leading-none text-center mb-5">
+                "iniii semuaaa buatt kamuu sayangg"
+            </h2>
+
+            <!-- Grid 4 Hadiah Semi-Realistik Interaktif -->
+            <div class="grid grid-cols-2 gap-3.5 w-full px-1">
+
+                <!-- 1. Boneka Beruang Cokelat -->
+                <div class="gift-item rounded-3xl p-4 flex flex-col items-center text-center" data-msg="Peluk boneka beruang cokelatnya biar badmoodnya hilang yaa 🧸🤎">
+                    <div class="w-28 h-28 flex items-center justify-center">
+                        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+                            <defs>
+                                <radialGradient id="teddyFur" cx="40%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#C68E60"/>
+                                    <stop offset="65%" stop-color="#8C5630"/>
+                                    <stop offset="100%" stop-color="#60381C"/>
+                                </radialGradient>
+                                <radialGradient id="teddySnout" cx="50%" cy="40%" r="60%">
+                                    <stop offset="0%" stop-color="#F6E0C6"/>
+                                    <stop offset="100%" stop-color="#D7AF86"/>
+                                </radialGradient>
+                            </defs>
+                            <ellipse cx="70" cy="128" rx="34" ry="6" fill="rgba(60,35,20,0.2)"/>
+                            <circle cx="43" cy="36" r="13" fill="url(#teddyFur)"/>
+                            <circle cx="43" cy="36" r="7" fill="#D9A782"/>
+                            <circle cx="97" cy="36" r="13" fill="url(#teddyFur)"/>
+                            <circle cx="97" cy="36" r="7" fill="#D9A782"/>
+                            <ellipse cx="70" cy="96" rx="28" ry="25" fill="url(#teddyFur)"/>
+                            <ellipse cx="70" cy="98" rx="16" ry="15" fill="url(#teddySnout)"/>
+                            <ellipse cx="42" cy="92" rx="9" ry="12" transform="rotate(20 42 92)" fill="url(#teddyFur)"/>
+                            <ellipse cx="98" cy="92" rx="9" ry="12" transform="rotate(-20 98 92)" fill="url(#teddyFur)"/>
+                            <ellipse cx="52" cy="119" rx="12" ry="9" fill="url(#teddyFur)"/>
+                            <ellipse cx="88" cy="119" rx="12" ry="9" fill="url(#teddyFur)"/>
+                            <ellipse cx="70" cy="56" rx="30" ry="26" fill="url(#teddyFur)"/>
+                            <ellipse cx="70" cy="64" rx="13" ry="9.5" fill="url(#teddySnout)"/>
+                            <ellipse cx="70" cy="60" rx="5" ry="3.5" fill="#3B2314"/>
+                            <circle cx="57" cy="52" r="4" fill="#2A170C"/>
+                            <circle cx="55.8" cy="50.8" r="1.4" fill="#FFF"/>
+                            <circle cx="83" cy="52" r="4" fill="#2A170C"/>
+                            <circle cx="81.8" cy="50.8" r="1.4" fill="#FFF"/>
+                            <!-- Pita leher -->
+                            <path d="M70 80 L58 74 L60 85 Z" fill="#C85D74"/>
+                            <path d="M70 80 L82 74 L80 85 Z" fill="#C85D74"/>
+                            <circle cx="70" cy="80" r="3.5" fill="#9E3B52"/>
+                        </svg>
+                    </div>
+                    <p class="font-bold text-xs text-cocoa mt-1">Boneka Beruang</p>
+                    <p class="text-[10px] text-cocoa/60">Sentuh aku</p>
+                </div>
+
+                <!-- 2. Cokelat Batangan SilverQueen -->
+                <div class="gift-item rounded-3xl p-4 flex flex-col items-center text-center" data-msg="SilverQueen manis buat Momoy yang paling manis 🍫🩷">
+                    <div class="w-28 h-28 flex items-center justify-center">
+                        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+                            <defs>
+                                <linearGradient id="sqWrap" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#D7B26D"/>
+                                    <stop offset="45%" stop-color="#8B5A2B"/>
+                                    <stop offset="100%" stop-color="#533219"/>
+                                </linearGradient>
+                                <linearGradient id="chocoBar" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#6B3F22"/>
+                                    <stop offset="100%" stop-color="#3E210F"/>
+                                </linearGradient>
+                            </defs>
+                            <g transform="rotate(-18 70 70)">
+                                <!-- Batangan Cokelat Mengintip -->
+                                <rect x="26" y="20" width="88" height="36" rx="4" fill="url(#chocoBar)"/>
+                                <rect x="31" y="24" width="24" height="14" rx="2" fill="#7D4C2B" opacity="0.6"/>
+                                <rect x="58" y="24" width="24" height="14" rx="2" fill="#7D4C2B" opacity="0.6"/>
+                                <rect x="85" y="24" width="24" height="14" rx="2" fill="#7D4C2B" opacity="0.6"/>
+                                <!-- Kertas Foil Silver -->
+                                <polygon points="22,42 118,42 118,52 96,48 70,54 42,47 22,52" fill="#DCE2E6"/>
+                                <!-- Bungkus Utama -->
+                                <rect x="22" y="48" width="96" height="72" rx="6" fill="url(#sqWrap)" stroke="#E5C88B" stroke-width="1.5"/>
+                                <rect x="28" y="60" width="84" height="26" rx="4" fill="#FDF8EE" opacity="0.95"/>
+                                <text x="70" y="77" text-anchor="middle" font-family="Cormorant Garamond, serif" font-weight="700" font-size="13" fill="#5A2E14">SilverQueen</text>
+                                <text x="70" y="102" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="8.5" fill="#F6DFB0">MILK CHOCOLATE</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <p class="font-bold text-xs text-cocoa mt-1">SilverQueen</p>
+                    <p class="text-[10px] text-cocoa/60">Sentuh aku</p>
+                </div>
+
+                <!-- 3. Minuman Matcha Latte -->
+                <div class="gift-item rounded-3xl p-4 flex flex-col items-center text-center" data-msg="Matcha Latte dingin & creamy biar seger lagi yaa 🍵✨">
+                    <div class="w-28 h-28 flex items-center justify-center">
+                        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+                            <defs>
+                                <linearGradient id="matchaGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#88B568"/>
+                                    <stop offset="60%" stop-color="#5B8642"/>
+                                    <stop offset="100%" stop-color="#E6EEDB"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Sedotan -->
+                            <rect x="74" y="14" width="7" height="44" rx="3.5" transform="rotate(12 74 14)" fill="#F3EFEA" stroke="#D3C8BC" stroke-width="1"/>
+                            <!-- Gelas Cup Transparan -->
+                            <path d="M40 44 L100 44 L91 120 Q90 126 84 126 L56 126 Q50 126 49 120 Z" fill="#FFFFFF" stroke="#DCD5CD" stroke-width="2"/>
+                            <!-- Isi Matcha Latte Gradasi Susu -->
+                            <path d="M44 58 L96 58 L89 117 Q88 122 83 122 L57 122 Q52 122 51 117 Z" fill="url(#matchaGrad)"/>
+                            <!-- Layer Susu Cream -->
+                            <path d="M44 58 Q70 50 96 58 L94 74 Q70 80 46 74 Z" fill="#FAF7F0" opacity="0.92"/>
+                            <!-- Es Batu -->
+                            <rect x="53" y="64" width="14" height="14" rx="3" fill="#FFFFFF" opacity="0.45" transform="rotate(-12 60 71)"/>
+                            <rect x="72" y="68" width="13" height="13" rx="3" fill="#FFFFFF" opacity="0.45" transform="rotate(18 78 74)"/>
+                            <!-- Tutup Dome -->
+                            <path d="M36 44 Q70 16 104 44 Z" fill="#FFFFFF" fill-opacity="0.7" stroke="#DCD5CD" stroke-width="1.8"/>
+                            <rect x="35" y="42" width="70" height="6" rx="3" fill="#FFFFFF" stroke="#DCD5CD" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <p class="font-bold text-xs text-cocoa mt-1">Matcha Latte</p>
+                    <p class="text-[10px] text-cocoa/60">Sentuh aku</p>
+                </div>
+
+                <!-- 4. Keripik Kentang Potabee Rumput Laut -->
+                <div class="gift-item rounded-3xl p-4 flex flex-col items-center text-center" data-msg="Potabee Rumput Laut kriuk favorit Momoyy 🥔💚">
+                    <div class="w-28 h-28 flex items-center justify-center">
+                        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+                            <defs>
+                                <linearGradient id="potabeeGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#3F9A58"/>
+                                    <stop offset="55%" stop-color="#256E3B"/>
+                                    <stop offset="100%" stop-color="#1A4F2A"/>
+                                </linearGradient>
+                            </defs>
+                            <g transform="rotate(8 70 70)">
+                                <!-- Gerigi Kemasan Atas & Bawah -->
+                                <path d="M34 22 L106 22 L102 32 L106 108 L106 118 L34 118 L38 108 L34 32 Z" fill="url(#potabeeGrad)" stroke="#92D69E" stroke-width="1.5"/>
+                                <rect x="34" y="20" width="72" height="7" rx="2" fill="#184726"/>
+                                <rect x="34" y="113" width="72" height="7" rx="2" fill="#184726"/>
+                                <!-- Kilau Kemasan -->
+                                <rect x="42" y="28" width="12" height="82" fill="#FFFFFF" opacity="0.16"/>
+                                <!-- Logo Potabee -->
+                                <ellipse cx="70" cy="54" rx="28" ry="15" fill="#F5C942" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <text x="70" y="59" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#9E2A2B">Potabee</text>
+                                <text x="70" y="76" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="7.5" fill="#E8F8EC">RUMPUT LAUT</text>
+                                <!-- Ilustrasi Keripik Kentang -->
+                                <ellipse cx="62" cy="96" rx="14" ry="8" transform="rotate(-15 62 96)" fill="#F3CF6E" stroke="#C7962E" stroke-width="1"/>
+                                <ellipse cx="78" cy="94" rx="13" ry="7.5" transform="rotate(14 78 94)" fill="#F7DC88" stroke="#C7962E" stroke-width="1"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <p class="font-bold text-xs text-cocoa mt-1">Potabee Rumput Laut</p>
+                    <p class="text-[10px] text-cocoa/60">Sentuh aku</p>
+                </div>
+            </div>
+
+            <!-- Tombol Ulang / Tabur Bunga -->
+            <div class="flex items-center justify-center gap-3 mt-6">
+                <button id="btn-more-party" class="btn-soft-rose px-6 py-2.5 rounded-full font-bold text-xs cursor-pointer">
+                    Tabur Bunga & Cinta 🌸
+                </button>
+                <button id="btn-replay" class="btn-cream-outline px-5 py-2.5 rounded-full font-bold text-xs cursor-pointer">
+                    Ulang dari Awal ↺
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Pesan Hadiah -->
+    <div id="gift-toast" class="gift-toast bg-white/95 backdrop-blur-md border border-roseSoft/40 px-5 py-3 rounded-2xl shadow-xl text-center max-w-xs">
+        <p id="gift-toast-text" class="text-xs font-bold text-cocoa"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* ==========================================================
+               1. MUSIK MANIS (WEB AUDIO API - SOFT MUSIC BOX)
+               ========================================================== */
+            let audioCtx = null;
+            let musicTimer = null;
+            let isPlaying = false;
+            let noteIdx = 0;
+
+            const melody = [
+                523.25, 659.25, 783.99, 659.25,
+                587.33, 698.46, 880.00, 698.46,
+                493.88, 587.33, 783.99, 587.33,
+                523.25, 659.25, 783.99, 1046.50
+            ];
+
+            const musicBtn = document.getElementById('music-toggle');
+            const musicIcon = document.getElementById('music-icon');
+            const musicText = document.getElementById('music-text');
+
+            function ensureAudio() {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AC();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+            }
+
+            function playChime(freq, vol = 0.055, dur = 1.65) {
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(vol, now + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + dur + 0.05);
+            }
+
+            function playPop(freq = 560) {
+                ensureAudio();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now);
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.09);
+                gain.gain.setValueAtTime(0.07, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.13);
+            }
+
+            function startMusic() {
+                ensureAudio();
+                if (isPlaying) return;
+                isPlaying = true;
+                musicIcon.textContent = '🎵';
+                musicText.textContent = 'Musik Nyala';
+                playChime(melody[noteIdx++ % melody.length]);
+                musicTimer = setInterval(() => {
+                    if (isPlaying) playChime(melody[noteIdx++ % melody.length]);
+                }, 900);
+            }
+
+            musicBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (isPlaying) {
+                    isPlaying = false;
+                    clearInterval(musicTimer);
+                    musicIcon.textContent = '🔇';
+                    musicText.textContent = 'Lagu Manis';
+                } else {
+                    startMusic();
+                }
+            });
+
+            /* ==========================================================
+               2. CANVAS: BUNGA REALISTIS, KELOPAK & KONFETI KEJUTAN
+               ========================================================== */
+            const canvas = document.getElementById('bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let W, H;
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            const petals = [];
+            const blooms = [];
+            const confetti = [];
+            const sparkles = [];
+
+            const petalColors = [
+                'rgba(229, 152, 170, 0.72)',
+                'rgba(245, 200, 210, 0.8)',
+                'rgba(255, 252, 245, 0.88)',
+                'rgba(242, 212, 162, 0.58)'
+            ];
+
+            for (let i = 0; i < 32; i++) {
+                petals.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    s: Math.random() * 6 + 5,
+                    vy: Math.random() * 0.9 + 0.35,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    r: Math.random() * Math.PI * 2,
+                    vr: (Math.random() - 0.5) * 0.025,
+                    sw: Math.random() * Math.PI * 2,
+                    c: petalColors[i % petalColors.length]
+                });
+            }
+
+            for (let i = 0; i < 24; i++) {
+                sparkles.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    s: Math.random() * 2.5 + 1.2,
+                    p: Math.random() * Math.PI * 2
+                });
+            }
+
+            const flowerThemes = [
+                { type: 'rose', c1: '#DF8096', c2: '#F2BAC7', c3: '#FFF4F6', core: '#EBC878' },
+                { type: 'peony', c1: '#F7EFE4', c2: '#FDEEE6', c3: '#FFFFFF', core: '#D4A85B' },
+                { type: 'lily', c1: '#FFFFFF', c2: '#F8EAE6', c3: '#FFFDFB', core: '#6A2F2A' },
+                { type: 'blush', c1: '#EBA0B0', c2: '#F7CBD4', c3: '#FFF6F8', core: '#F0D189' }
+            ];
+
+            function drawRealisticFlower(x, y, scale, rot, theme, alpha = 1) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rot);
+                ctx.scale(scale, scale);
+                ctx.globalAlpha = alpha;
+                ctx.shadowColor = 'rgba(130, 82, 72, 0.24)';
+                ctx.shadowBlur = 12;
+                ctx.shadowOffsetY = 5;
+
+                // Daun tipis hijau lembut di belakang bunga
+                for (let l = 0; l < 2; l++) {
+                    ctx.save();
+                    ctx.rotate(l === 0 ? -0.9 : 1.8);
+                    ctx.fillStyle = '#739377';
+                    ctx.beginPath();
+                    ctx.ellipse(0, -24, 7, 15, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Kelopak Luar
+                const count = theme.type === 'lily' ? 6 : 8;
+                for (let i = 0; i < count; i++) {
+                    ctx.save();
+                    ctx.rotate((Math.PI * 2 * i) / count);
+                    const grad = ctx.createRadialGradient(0, -10, 2, 0, -22, 22);
+                    grad.addColorStop(0, theme.c1);
+                    grad.addColorStop(1, theme.c2);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-13, -10, -14, -26, 0, -32);
+                    ctx.bezierCurveTo(14, -26, 13, -10, 0, 0);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Kelopak Dalam Berlapis
+                for (let i = 0; i < 6; i++) {
+                    ctx.save();
+                    ctx.rotate((Math.PI * 2 * i) / 6 + 0.35);
+                    ctx.fillStyle = theme.c3;
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-8, -7, -9, -18, 0, -22);
+                    ctx.bezierCurveTo(9, -18, 8, -7, 0, 0);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Putik / Benang Sari
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = theme.core;
+                ctx.beginPath();
+                ctx.arc(0, 0, 4.8, 0, Math.PI * 2);
+                ctx.fill();
+                for (let i = 0; i < 5; i++) {
+                    const a = (Math.PI * 2 * i) / 5;
+                    ctx.beginPath();
+                    ctx.arc(Math.cos(a) * 6.5, Math.sin(a) * 6.5, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            function spawnFlower(x, y, maxScale = 0.85) {
+                const theme = flowerThemes[Math.floor(Math.random() * flowerThemes.length)];
+                blooms.push({
+                    x, y,
+                    scale: 0.04,
+                    target: maxScale * (0.72 + Math.random() * 0.48),
+                    rot: Math.random() * Math.PI * 2,
+                    vr: (Math.random() - 0.5) * 0.008,
+                    life: 0,
+                    maxLife: 240,
+                    theme
+                });
+            }
+
+            function burstConfetti(count = 75) {
+                const colors = ['#E298A8', '#B55B70', '#F5D38A', '#7BA07E', '#FFFFFF', '#F7CAD6'];
+                for (let i = 0; i < count; i++) {
+                    confetti.push({
+                        x: W / 2 + (Math.random() - 0.5) * 140,
+                        y: H * 0.42,
+                        vx: (Math.random() - 0.5) * 11,
+                        vy: -Math.random() * 10 - 3,
+                        s: Math.random() * 7 + 4,
+                        c: colors[i % colors.length],
+                        r: Math.random() * Math.PI * 2,
+                        vr: (Math.random() - 0.5) * 0.25,
+                        life: 0,
+                        maxLife: 190
+                    });
+                }
+            }
+
+            let t = 0;
+            function loop() {
+                t++;
+                ctx.clearRect(0, 0, W, H);
+
+                // Sparkles lembut
+                sparkles.forEach(s => {
+                    const a = 0.2 + Math.abs(Math.sin(t * 0.03 + s.p)) * 0.6;
+                    ctx.fillStyle = `rgba(255, 252, 235, ${a})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.s, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                // Bunga realistis hasil sentuh / intro
+                for (let i = blooms.length - 1; i >= 0; i--) {
+                    const b = blooms[i];
+                    b.life++;
+                    b.rot += b.vr;
+                    b.scale += (b.target - b.scale) * 0.1;
+                    let alpha = 1;
+                    if (b.life > b.maxLife - 55) alpha = Math.max(0, (b.maxLife - b.life) / 55);
+                    if (b.life >= b.maxLife) {
+                        blooms.splice(i, 1);
+                        continue;
+                    }
+                    drawRealisticFlower(b.x, b.y, b.scale, b.rot, b.theme, alpha);
+                }
+
+                // Kelopak bunga melayang
+                petals.forEach(p => {
+                    p.y += p.vy;
+                    p.x += p.vx + Math.sin(p.y * 0.015 + p.sw) * 0.45;
+                    p.r += p.vr;
+                    if (p.y > H + 18) { p.y = -18; p.x = Math.random() * W; }
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.r);
+                    ctx.fillStyle = p.c;
+                    ctx.beginPath();
+                    ctx.moveTo(0, -p.s);
+                    ctx.bezierCurveTo(p.s, -p.s, p.s, p.s * 0.7, 0, p.s);
+                    ctx.bezierCurveTo(-p.s, p.s * 0.7, -p.s, -p.s, 0, -p.s);
+                    ctx.fill();
+                    ctx.restore();
+                });
+
+                // Konfeti kejutan ulang tahun
+                for (let i = confetti.length - 1; i >= 0; i--) {
+                    const c = confetti[i];
+                    c.life++;
+                    c.vy += 0.22;
+                    c.x += c.vx;
+                    c.y += c.vy;
+                    c.r += c.vr;
+                    if (c.life >= c.maxLife || c.y > H + 30) {
+                        confetti.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.translate(c.x, c.y);
+                    ctx.rotate(c.r);
+                    ctx.fillStyle = c.c;
+                    ctx.fillRect(-c.s / 2, -c.s / 2, c.s, c.s * 0.6);
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(loop);
+            }
+            loop();
+
+            /* ==========================================================
+               3. FUNGSI TRANSISI TIRAI (CURTAIN) ANTAR STAGE
+               ========================================================== */
+            const curtain = document.getElementById('curtain');
+            let currentStage = 1;
+
+            function switchStageWithCurtain(nextNum) {
+                curtain.classList.add('closed');
+                setTimeout(() => {
+                    for (let i = 1; i <= 5; i++) {
+                        document.getElementById(`stage-${i}`).classList.toggle('active', i === nextNum);
+                    }
+                    currentStage = nextNum;
+
+                    if (nextNum === 3) {
+                        // Munculkan banyak bunga realistis saat masuk Stage 3
+                        for (let k = 0; k < 14; k++) {
+                            setTimeout(() => {
+                                spawnFlower(Math.random() * W, Math.random() * H, 0.9);
+                            }, k * 90);
+                        }
+                    }
+
+                    setTimeout(() => {
+                        curtain.classList.remove('closed');
+                    }, 220);
+                }, 860);
+            }
+
+            // Sentuh background di mana saja -> tumbuhkan bunga indah (terutama Stage 3)
+            document.addEventListener('pointerdown', (e) => {
+                if (currentStage === 3 && !e.target.closest('#wax-seal-btn')) {
+                    spawnFlower(e.clientX, e.clientY, 0.95);
+                } else if (currentStage === 1 && !e.target.closest('#envelope-1')) {
+                    spawnFlower(e.clientX, e.clientY, 0.72);
+                }
+            });
+
+            /* ==========================================================
+               STAGE 1: SURAT PERTAMA INTERAKTIF
+               ========================================================== */
+            const env1 = document.getElementById('envelope-1');
+            const s1Wrapper = document.getElementById('s1-wrapper');
+            const s1Hint = document.getElementById('s1-hint');
+            const s1KeyReveal = document.getElementById('s1-key-reveal');
+            let s1State = 'closed'; // closed -> opened -> sliding
+
+            env1.addEventListener('click', (e) => {
+                e.stopPropagation();
+                startMusic();
+                playPop(520);
+                if (s1State === 'closed') {
+                    env1.classList.remove('float-idle');
+                    env1.classList.add('open');
+                    s1State = 'opened';
+                    s1Hint.textContent = 'Setelah selesai baca, sentuh layar atau geser ke bawah ✨';
+                    spawnFlower(W * 0.25, H * 0.35, 0.75);
+                    spawnFlower(W * 0.75, H * 0.35, 0.75);
+                } else if (s1State === 'opened') {
+                    dismissStage1Letter();
+                }
+            });
+
+            // Sentuh bagian mana pun atau geser ke bawah setelah surat terbuka
+            document.getElementById('stage-1').addEventListener('click', () => {
+                if (s1State === 'opened') dismissStage1Letter();
+            });
+            let touchStartY = 0;
+            document.getElementById('stage-1').addEventListener('touchstart', (e) => {
+                touchStartY = e.touches[0].clientY;
+            });
+            document.getElementById('stage-1').addEventListener('touchend', (e) => {
+                if (s1State === 'opened' && e.changedTouches[0].clientY - touchStartY > 35) {
+                    dismissStage1Letter();
+                }
+            });
+
+            function dismissStage1Letter() {
+                if (s1State === 'sliding') return;
+                s1State = 'sliding';
+                playPop(460);
+                s1Wrapper.classList.add('slide-down-out');
+                setTimeout(() => {
+                    s1Wrapper.style.display = 'none';
+                    s1KeyReveal.classList.remove('hidden');
+                    s1KeyReveal.classList.add('flex');
+                    setTimeout(() => {
+                        switchStageWithCurtain(2);
+                    }, 1500);
+                }, 700);
+            }
+
+            /* ==========================================================
+               STAGE 2: GEMBOK PIN 026327
+               ========================================================== */
+            const TARGET_PIN = '026327';
+            let enteredPin = '';
+            let wrongAttempts = 0;
+            let lockSolved = false;
+
+            const pinDots = document.querySelectorAll('#pin-dots .pin-dot');
+            const lockClue = document.getElementById('lock-clue');
+            const lockStatus = document.getElementById('lock-status');
+            const lockShackle = document.getElementById('lock-shackle');
+            const lockKey = document.getElementById('lock-key');
+
+            function updatePinUI(isError = false) {
+                pinDots.forEach((dot, idx) => {
+                    dot.classList.remove('filled', 'error');
+                    if (idx < enteredPin.length) {
+                        dot.classList.add(isError ? 'error' : 'filled');
+                    }
+                });
+            }
+
+            document.querySelectorAll('.keypad-btn[data-num]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (lockSolved || enteredPin.length >= 6) return;
+                    playPop(600);
+                    enteredPin += btn.dataset.num;
+                    updatePinUI();
+
+                    if (enteredPin.length === 6) {
+                        if (enteredPin === TARGET_PIN) {
+                            lockSolved = true;
+                            lockStatus.textContent = 'Correct';
+                            lockStatus.style.color = '#4F6E57';
+                            lockClue.textContent = 'yayy selamatt kuncii nyaa kebukaaa😆';
+                            lockClue.style.color = '#4F6E57';
+
+                            // Animasi gembok & kunci terbuka smooth
+                            lockKey.style.transform = 'rotate(-16deg) translate(-8px, -2px)';
+                            setTimeout(() => {
+                                lockShackle.style.transform = 'translateY(-16px) rotate(-18deg)';
+                            }, 280);
+                            burstConfetti(38);
+
+                            setTimeout(() => {
+                                switchStageWithCurtain(3);
+                            }, 1850);
+                        } else {
+                            wrongAttempts++;
+                            updatePinUI(true);
+                            const dotsBox = document.getElementById('pin-dots');
+                            dotsBox.classList.remove('shake');
+                            void dotsBox.offsetWidth;
+                            dotsBox.classList.add('shake');
+
+                            lockClue.style.color = '#B55B70';
+                            if (wrongAttempts === 1) {
+                                lockClue.textContent = 'petunjuk:waktu dimana kita awal deket';
+                            } else {
+                                lockClue.textContent = 'tanyaa baimmm sanaa😭';
+                            }
+
+                            setTimeout(() => {
+                                enteredPin = '';
+                                updatePinUI();
+                            }, 550);
+                        }
+                    }
+                });
+            });
+
+            document.getElementById('keypad-del').addEventListener('click', () => {
+                if (lockSolved) return;
+                playPop(420);
+                enteredPin = enteredPin.slice(0, -1);
+                updatePinUI();
+            });
+
+            /* ==========================================================
+               STAGE 3: STEMPEL LILIN KUAT (TAP-TAP BAR AGAK SULIT)
+               ========================================================== */
+            const waxBtn = document.getElementById('wax-seal-btn');
+            const waxBar = document.getElementById('wax-bar');
+            const waxLabel = document.getElementById('wax-label');
+            const waxBox = document.getElementById('wax-progress-box');
+            const env3 = document.getElementById('envelope-3');
+            const s3Wrapper = document.getElementById('s3-wrapper');
+
+            let waxProgress = 0;
+            let s3Opened = false;
+
+            // Perekat lilin kuat: perlahan berkurang jika tidak ditap cepat
+            setInterval(() => {
+                if (!s3Opened && waxProgress > 0 && currentStage === 3) {
+                    waxProgress = Math.max(0, waxProgress - 1.4);
+                    waxBar.style.width = `${waxProgress}%`;
+                    waxLabel.textContent = `Tap-tap stempel lilinnya buat buka! 💪 (${Math.round(waxProgress)}%)`;
+                }
+            }, 95);
+
+            waxBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (s3Opened) return;
+                playPop(540 + waxProgress * 3);
+                waxProgress = Math.min(100, waxProgress + 8.5);
+                waxBar.style.width = `${waxProgress}%`;
+                waxLabel.textContent = `Tap-tap stempel lilinnya buat buka! 💪 (${Math.round(waxProgress)}%)`;
+                spawnFlower(e.clientX || W / 2, e.clientY || H / 2, 0.55);
+
+                if (waxProgress >= 100) {
+                    s3Opened = true;
+                    waxBtn.style.opacity = '0';
+                    waxBtn.style.pointerEvents = 'none';
+                    waxBox.style.opacity = '0';
+                    env3.classList.remove('float-idle');
+                    env3.classList.add('open');
+                    burstConfetti(30);
+                }
+            });
+
+            document.getElementById('s3-letter').addEventListener('click', (e) => {
+                if (!s3Opened) return;
+                e.stopPropagation();
+                playPop(500);
+                s3Wrapper.classList.add('slide-down-out');
+                setTimeout(() => {
+                    switchStageWithCurtain(4);
+                }, 750);
+            });
+
+            /* ==========================================================
+               STAGE 4: PERTANYAAN & TOMBOL MENGHINDAR
+               ========================================================== */
+            const btnYes = document.getElementById('btn-iyeeeee');
+            const btnNo = document.getElementById('btn-nggaa');
+            const s4Plea = document.getElementById('s4-plea');
+            const s4Pleas = [
+                'Eitss nggak bisa dipencet 🥺🌸',
+                'Jangan nggaaa ahh dong Momoy 😭',
+                'Pencet iyeeeee aja yaa cantik 💐',
+                'Tombolnya kabur terus tuh 😝🩷',
+                'Utututu maafin Baimm yakk 🥺'
+            ];
+            let noCount = 0;
+
+            function dodgeNo(e) {
+                if (e) { e.preventDefault(); e.stopPropagation(); }
+                playPop(680);
+                noCount++;
+                s4Plea.textContent = s4Pleas[(noCount - 1) % s4Pleas.length];
+
+                const scale = Math.min(1.45, 1 + noCount * 0.08);
+                btnYes.style.transform = `scale(${scale})`;
+
+                if (btnNo.parentElement !== document.body) {
+                    document.body.appendChild(btnNo);
+                    btnNo.style.position = 'fixed';
+                    btnNo.style.zIndex = '60';
+                }
+                const bw = btnNo.offsetWidth || 120;
+                const bh = btnNo.offsetHeight || 46;
+                const nx = 18 + Math.random() * Math.max(20, W - bw - 36);
+                const ny = 18 + Math.random() * Math.max(20, H - bh - 36);
+                btnNo.style.transition = 'left 0.3s cubic-bezier(0.34,1.56,0.64,1), top 0.3s cubic-bezier(0.34,1.56,0.64,1)';
+                btnNo.style.left = `${nx}px`;
+                btnNo.style.top = `${ny}px`;
+            }
+
+            btnNo.addEventListener('pointerdown', dodgeNo);
+            btnNo.addEventListener('mouseover', () => {
+                if (window.matchMedia('(hover: hover)').matches) dodgeNo();
+            });
+
+            btnYes.addEventListener('click', () => {
+                playPop(720);
+                if (btnNo) btnNo.style.display = 'none';
+                document.getElementById('s4-question-view').classList.add('hidden');
+                const happy = document.getElementById('s4-happy-view');
+                happy.classList.remove('hidden');
+                happy.classList.add('flex');
+
+                // Kejutan ulang tahun!
+                burstConfetti(110);
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => spawnFlower(Math.random() * W, Math.random() * H, 0.9), i * 100);
+                }
+            });
+
+            document.getElementById('btn-to-gifts').addEventListener('click', () => {
+                playPop(620);
+                switchStageWithCurtain(5);
+            });
+
+            /* ==========================================================
+               STAGE 5: HADIAH INTERAKTIF
+               ========================================================== */
+            const toast = document.getElementById('gift-toast');
+            const toastText = document.getElementById('gift-toast-text');
+            let toastTimer = null;
+
+            document.querySelectorAll('.gift-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    playPop(660);
+                    item.classList.remove('popped');
+                    void item.offsetWidth;
+                    item.classList.add('popped');
+
+                    spawnFlower(e.clientX || W / 2, e.clientY || H / 2, 0.72);
+                    burstConfetti(22);
+
+                    toastText.textContent = item.dataset.msg;
+                    toast.classList.add('show');
+                    clearTimeout(toastTimer);
+                    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+                });
+            });
+
+            document.getElementById('btn-more-party').addEventListener('click', () => {
+                playPop(700);
+                burstConfetti(85);
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => spawnFlower(Math.random() * W, Math.random() * H, 0.92), i * 80);
+                }
+            });
+
+            document.getElementById('btn-replay').addEventListener('click', () => {
+                location.reload();
+            });
+        });
+    </script>
+</body>
+</html>
